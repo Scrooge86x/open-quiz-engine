@@ -1,2 +1,3 @@
 ruff
 coverage
+httpx2

@@ -38,6 +38,7 @@ class ApiTestCase(unittest.TestCase):
         self.trivia_client = FakeTriviaClient()
         self.clock = ManualClock(FIXED_MOMENT)
         self.app = create_app("sqlite://")
+        self.addCleanup(self.app.state.session_factory.kw["bind"].dispose)
         self.app.dependency_overrides[get_trivia_client] = lambda: self.trivia_client
         self.app.dependency_overrides[get_clock] = lambda: self.clock
         self.app.dependency_overrides[get_rng] = lambda: random.Random(1)
