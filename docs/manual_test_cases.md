@@ -137,7 +137,7 @@ Poniższą procedurę należy wykonać jednorazowo przed uruchomieniem przypadk�
 | **Tytuł** | Utworzenie quizu bez internetu |
 | **Warunki początkowe** | Aplikacja jest uruchomiona lokalnie pod adresem http://127.0.0.1:8000/. |
 | **Kroki testowe** | 1. Wyłącz połączenie internetowe na komputerze (adres lokalny `127.0.0.1:8000` pozostaje dostępny).<br>2. Otwórz stronę główną http://127.0.0.1:8000/.<br>3. Kliknij przycisk `"Create quiz"`.<br>4. Sprawdź reakcję strony.<br>5. Przywróć połączenie internetowe, odczekaj co najmniej 5 sekund i ponownie kliknij `"Create quiz"`. |
-| **Oczekiwany rezultat** | Gdy brak jest połączenia z internetem, w czerwonej ramce błędu pod formularzem wyświetla się czytelny komunikat błędu (z API: `"Upstream trivia service is currently unavailable."`) i nie następuje przekierowanie. Po przywróceniu połączenia i odczekaniu 5 sekund utworzenie quizu kończy się powodzeniem i przekierowaniem na `quiz.html?id=...`. |
+| **Oczekiwany rezultat** | Gdy brak jest połączenia z internetem, w czerwonej ramce błędu pod formularzem wyświetla się czytelny komunikat błędu (z API: `"Trivia API request failed."`) i nie następuje przekierowanie. Po przywróceniu połączenia i odczekaniu 5 sekund utworzenie quizu kończy się powodzeniem i przekierowaniem na `quiz.html?id=...`. |
 
 ### TC011
 
