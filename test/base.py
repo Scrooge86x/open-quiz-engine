@@ -19,8 +19,9 @@ class DatabaseTestCase(unittest.TestCase):
         session_factory = create_session_factory(self.engine)
         self.session = session_factory()
         self.clock = ManualClock(FIXED_MOMENT)
-        self.addCleanup(self.session.close)
+        # unittest runs addCleanup callbacks in LIFO order: close session before disposing engine.
         self.addCleanup(self.engine.dispose)
+        self.addCleanup(self.session.close)
 
     def create_quiz(self, questions: list[TriviaQuestion]) -> Quiz:
         quiz_service = QuizService(
