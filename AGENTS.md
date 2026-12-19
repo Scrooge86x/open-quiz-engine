@@ -76,11 +76,13 @@ Import exceptions from their own module (for example `from src.errors.not_found 
 - Never put the correct answer into any API response before the player has answered.
 - In the frontend always insert external or user-provided text with `textContent`, never `innerHTML`.
 
-## Test rules (from stage 2)
-- `unittest` only. Unit tests in `test/unit/`, integration tests in `test/integration/`, fixtures in `test/fixtures/`, fakes in `test/fakes.py`.
-- Arrange-Act-Assert. Every test has three sections marked with the comments `# Arrange`, `# Act`, `# Assert`, separated by blank lines.
-- Exactly one assert per test. Several values only through `self.subTest`, still one assert per run.
-- Test names: `test_<unit>_<condition>_<expected>`, for example `test_validate_nick_with_empty_string_raises_invalid_nick_error`.
-- No real network in tests. Open Trivia DB is replaced by a fake client or `httpx.MockTransport`.
-- Unit tests touch no database. Integration tests use in-memory SQLite (`sqlite://`).
-- Tests are independent and deterministic: fixed clock, seeded `random.Random`.
+## Testing rules
+- Framework: unittest only. Run with `python -m unittest discover -s test -t .`.
+- Layout: `test/unit/`, `test/integration/`, `test/fixtures/` (JSON only), helpers in `test/fakes.py` and `test/base.py`. `test/`, `test/unit/` and `test/integration/` contain `__init__.py`.
+- Every test follows Arrange-Act-Assert with the comments `# Arrange`, `# Act`, `# Assert`. A test that expects an exception uses `# Arrange` and then `# Act & Assert` wrapping `with self.assertRaises(...)`.
+- Exactly one assertion per test (an `assertRaises` block counts as the assertion). No `subTest`, no loops over values and no `if` inside tests. If Act must tolerate an expected exception, wrap it in `contextlib.suppress(...)`.
+- Test names: `test_<unit>_<condition>_<expected>`, snake_case, English, no abbreviations.
+- Tests never use the network and never touch `quiz.db`: services use in-memory SQLite (`create_db_engine("sqlite://")`), the Open Trivia DB is replaced by `FakeTriviaClient` or `httpx.MockTransport`.
+- Time and randomness are always injected: `fixed_clock` / `ManualClock` and `random.Random(1)`.
+- Test code obeys the same quality rules as production code (ruff, no unused imports, no duplicated Arrange: shared setup goes to helpers or base classes).
+- Polish text is allowed only in README.md section headings and in `docs/manual_test_cases.md`.

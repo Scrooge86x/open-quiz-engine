@@ -4,6 +4,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const questionCountInput = document.getElementById("question-count");
   const difficultySelect = document.getElementById("difficulty");
 
+  window.addEventListener("pageshow", () => {
+    createBtn.disabled = false;
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearError();

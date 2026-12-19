@@ -1,3 +1,4 @@
+from functools import cache
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -25,4 +26,13 @@ def create_app(database_url: str = DATABASE_URL) -> FastAPI:
     return app
 
 
-app = create_app()
+@cache
+def create_default_app() -> FastAPI:
+    return create_app()
+
+
+def __getattr__(name: str) -> FastAPI:
+    # Lazy `app`: importing this module (for example in tests) must not create quiz.db.
+    if name == "app":
+        return create_default_app()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
