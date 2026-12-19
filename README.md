@@ -123,7 +123,24 @@ Osoba, która dostała link, pomija krok 1 i zaczyna od kroku 2.
 | `upstream_unavailable` | 502 | Open Trivia DB jest niedostępne lub zwróciło nieprawidłową odpowiedź |
 
 ## Przypadki testowe dla testera manualnego
-TODO
+Pełny opis przypadków testowych (ID, tytuł, warunki początkowe, kroki, oczekiwany rezultat)
+oraz procedura przygotowawcza znajdują się w pliku
+[`docs/manual_test_cases.md`](docs/manual_test_cases.md).
+
+| ID | Tytuł |
+|---|---|
+| TC001 | Utworzenie quizu z ustawieniami domyślnymi |
+| TC002 | Utworzenie quizu z poziomem trudności i 5 pytaniami |
+| TC003 | Liczba pytań powyżej limitu |
+| TC004 | Start gry z pustym nickiem |
+| TC005 | Poprawna odpowiedź |
+| TC006 | Błędna odpowiedź |
+| TC007 | Przejście całego quizu |
+| TC008 | Dwóch graczy rozwiązuje ten sam quiz |
+| TC009 | Odświeżenie strony w trakcie quizu |
+| TC010 | Utworzenie quizu bez internetu |
+| TC011 | Otwarcie linku do nieistniejącego quizu |
+| TC012 | Widok na telefonie i atrybucja |
 
 ## Technologie użyte w projekcie
 - Python 3.14
